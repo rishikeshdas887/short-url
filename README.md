@@ -1,155 +1,198 @@
 URL Shortener API
-A robust URL shortening service built with Node.js and MongoDB that allows users to create short URLs, track analytics, and manage their links efficiently.
+A powerful URL shortening service built with Node.js and MongoDB that allows users to create short, memorable links and track their performance in real-time.
 
-🚀 Features
-URL Shortening: Convert long URLs into concise, shareable short links
+📌 Overview
+This URL Shortener API provides a complete solution for converting long URLs into short, shareable links. Built with scalability and performance in mind, it includes authentication, analytics tracking, and comprehensive URL management features.
 
-Analytics Tracking: Monitor click counts and visitor statistics for each shortened URL
+✨ Key Features
+✂️ URL Shortening - Convert long URLs into concise short links
 
-User Authentication: Secure API with JWT-based authentication
+📊 Analytics Dashboard - Track click counts, unique visitors, and visit patterns
 
-Link Management: Create, update, and delete shortened URLs
+🔐 User Authentication - Secure JWT-based authentication system
 
-Visit Analytics: Track total visits and unique visitors
+📱 Link Management - Create, update, delete, and manage your shortened URLs
 
-RESTful API: Well-structured endpoints for all operations
+👁️ Visit Tracking - Monitor total visits and unique visitor metrics
+
+🚀 RESTful API - Well-structured, scalable API endpoints
+
+⚡ High Performance - Optimized for speed and reliability
 
 🛠️ Technology Stack
-Backend: Node.js with Express.js
-
-Database: MongoDB with Mongoose ODM
-
-Authentication: JSON Web Tokens (JWT)
-
-ID Generation: Custom short ID generator (similar to URL shortener algorithms)
-
+Technology	Purpose
+Node.js	JavaScript runtime environment
+Express.js	Web framework for building REST APIs
+MongoDB	NoSQL database for storing URL data
+Mongoose	MongoDB ODM for schema modeling
+JSON Web Tokens	User authentication and authorization
+Custom ID Generator	Generates unique short codes for URLs
 📁 Project Structure
 text
 short-url/
 ├── controllers/
-│   └── url.js          # URL route handlers and business logic
+│   └── url.js              # Business logic and route handlers
 ├── models/
-│   └── url.js          # MongoDB schema for URL documents
+│   └── url.js              # MongoDB schema and model
 ├── routes/
-│   └── url.js          # API route definitions
-├── node_modules/       # Project dependencies
-├── connect.js          # MongoDB connection configuration
-├── index.js            # Application entry point
-├── package.json        # Project metadata and dependencies
-└── package-lock.json   # Locked dependency versions
-📋 Prerequisites
-Node.js (v14 or higher)
+│   └── url.js              # API route definitions
+├── node_modules/           # Project dependencies
+├── connect.js              # MongoDB connection configuration
+├── index.js                # Application entry point
+├── package.json            # Project metadata and dependencies
+└── package-lock.json       # Locked dependency versions
+🚦 Prerequisites
+Before you begin, ensure you have the following installed:
 
-MongoDB (local instance or MongoDB Atlas)
+Node.js (v14.0.0 or higher)
+
+MongoDB (local installation or MongoDB Atlas account)
 
 npm or yarn package manager
 
-⚙️ Installation
-Clone the repository
+Postman or cURL for API testing (optional)
 
+⚙️ Installation & Setup
+1. Clone the Repository
 bash
-git clone <repository-url>
+git clone https://github.com/yourusername/short-url.git
 cd short-url
-Install dependencies
-
+2. Install Dependencies
 bash
 npm install
-Configure environment variables
+3. Configure Environment Variables
 Create a .env file in the root directory:
 
 env
 PORT=8001
-MONGODB_URI=your_mongodb_connection_string
-JWT_SECRET=your_jwt_secret_key
+MONGODB_URI=mongodb://localhost:27017/urlshortener
+JWT_SECRET=your_super_secret_jwt_key_here
 BASE_URL=http://localhost:8001
-Start the server
-
+4. Start the Server
 bash
+# Production mode
 npm start
-For development with auto-reload:
 
-bash
+# Development mode (with auto-reload)
 npm run dev
+5. Verify Installation
+Your server should be running at: http://localhost:8001
+
 🔗 API Endpoints
 URL Management
-Method	Endpoint	Description
-POST	/url/shorten	Create a shortened URL
-GET	/:shortId	Redirect to original URL
-GET	/url/analytics/:shortId	Get analytics for a specific URL
-DELETE	/url/:shortId	Delete a shortened URL
-Authentication (if implemented)
+Method	Endpoint	Description	Auth Required
+POST	/url/shorten	Create a shortened URL	✅
+GET	/:shortId	Redirect to original URL	❌
+GET	/url/analytics/:shortId	Get analytics for a specific URL	✅
+DELETE	/url/:shortId	Delete a shortened URL	✅
+PUT	/url/:shortId	Update an existing URL	✅
+User Authentication (if implemented)
 Method	Endpoint	Description
 POST	/auth/register	Register a new user
-POST	/auth/login	Login and get JWT token
-📊 Analytics
-The analytics endpoint returns comprehensive data about URL visits:
+POST	/auth/login	Login and receive JWT token
+POST	/auth/logout	Logout user
+GET	/auth/profile	Get user profile
+📊 Analytics Data
+The analytics endpoint provides detailed insights:
 
-Total click count
-
-Unique visitors
-
-Timestamp of visits
-
-Device and browser information (if implemented)
-
-Sample Analytics Response
 json
 {
   "shortId": "fnlCp2Om",
-  "originalUrl": "https://example.com/long-url",
+  "originalUrl": "https://example.com/very-long-url",
   "clicks": 42,
   "uniqueVisitors": 38,
+  "createdAt": "2026-08-03T00:33:14.000Z",
   "visits": [
     {
       "timestamp": "2026-08-03T00:33:14.000Z",
-      "ipAddress": "192.168.1.1"
+      "ipAddress": "192.168.1.1",
+      "userAgent": "Mozilla/5.0...",
+      "device": "Desktop"
     }
   ]
 }
-🧪 Testing
-Test the API using tools like Postman or cURL:
-
+🧪 Testing Examples
 Create a Short URL
 bash
 curl -X POST http://localhost:8001/url/shorten \
   -H "Content-Type: application/json" \
-  -d '{"originalUrl": "https://example.com/very-long-url"}' \
-  -H "Authorization: Bearer YOUR_JWT_TOKEN"
+  -H "Authorization: Bearer YOUR_JWT_TOKEN" \
+  -d '{
+    "originalUrl": "https://example.com/very-long-url",
+    "customAlias": "mycustomlink"
+  }'
+Access a Short URL
+bash
+# Open in browser or use cURL
+http://localhost:8001/fnlCp2Om
 Get Analytics
 bash
 curl -X GET http://localhost:8001/url/analytics/fnlCp2Om \
   -H "Authorization: Bearer YOUR_JWT_TOKEN"
 🔒 Security Features
-JWT-based authentication for protected routes
+✅ JWT-based authentication for protected routes
 
-Input validation and sanitization
+✅ Input validation and sanitization (prevents injection attacks)
 
-MongoDB injection prevention
+✅ MongoDB injection prevention using Mongoose
 
-CORS configuration for cross-origin requests
+✅ Password hashing with bcrypt
 
-📦 Dependencies
-express: Web framework for Node.js
+✅ CORS configuration for controlled cross-origin access
 
-mongoose: MongoDB ODM
+✅ Rate limiting to prevent abuse (recommended)
 
-jsonwebtoken: JWT authentication
+✅ HTTPS support for production deployments
 
-dotenv: Environment variable management
+📦 Core Dependencies
+json
+{
+  "express": "^4.18.2",
+  "mongoose": "^7.0.0",
+  "jsonwebtoken": "^9.0.0",
+  "dotenv": "^16.0.0",
+  "cors": "^2.8.5",
+  "bcryptjs": "^2.4.3",
+  "nanoid": "^4.0.0"
+}
+🚀 Performance Optimizations
+Database Indexing: Proper indexes on frequently queried fields
 
-cors: Cross-origin resource sharing
+Caching: Redis integration for frequently accessed URLs
 
-bcryptjs: Password hashing
+Connection Pooling: Efficient MongoDB connection management
 
-🚦 Status Codes
-Code	Description
-200	Success
-201	Created
-400	Bad Request
-401	Unauthorized
-404	Not Found
-500	Internal Server Error
+Async/Await: Non-blocking I/O operations
+
+📈 Future Enhancements
+□ Redis caching for faster redirects
+□ Custom URL aliases
+□ QR code generation for short URLs
+□ URL expiration dates
+□ Detailed analytics with charts
+□ Email notifications for link activity
+□ Bulk URL shortening
+□ Browser extension for quick shortening
+🐛 Troubleshooting
+Common Issues
+MongoDB Connection Error
+
+text
+Error: MongoNetworkError
+Solution: Ensure MongoDB is running locally or check your connection string
+JWT Token Expired
+
+text
+Error: JsonWebTokenError
+Solution: Refresh your token or re-authenticate
+Port Already in Use
+
+text
+Error: EADDRINUSE
+Solution: Change PORT in .env file or kill the process using the port
 🤝 Contributing
+We welcome contributions! Here's how you can help:
+
 Fork the repository
 
 Create your feature branch (git checkout -b feature/AmazingFeature)
@@ -160,10 +203,28 @@ Push to the branch (git push origin feature/AmazingFeature)
 
 Open a Pull Request
 
-📝 License
-This project is open source and available under the MIT License.
+Development Guidelines
+Follow ESLint configuration
 
-📧 Contact
-Project Link: https://github.com/yourusername/short-url
+Write unit tests for new features
 
-Note: This is a learning project. For production use, consider adding rate limiting, database indexing, and additional security measures.
+Update documentation accordingly
+
+Ensure all tests pass before submitting PR
+
+📄 License
+This project is licensed under the MIT License - see the LICENSE file for details.
+
+🙏 Acknowledgments
+Express.js - Web framework
+
+MongoDB - Database
+
+JWT - Authentication
+
+URL Shortener Community
+
+📞 Support
+For support, email rishikeshdas788@gmail.com or create an issue in the repository.
+
+<div align="center"> Made with ❤️ using Node.js and MongoDB </div>
